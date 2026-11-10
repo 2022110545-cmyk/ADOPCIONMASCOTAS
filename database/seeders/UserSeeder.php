@@ -15,6 +15,7 @@ class UserSeeder extends Seeder
         User::create([
         'name' => 'Carlo Montes',
         'email' => 'adoptante1@gmail.com',
+        'telefono' => '952661509',
         'rol' => 'Adoptante',
         ]);
 
@@ -22,6 +23,7 @@ class UserSeeder extends Seeder
         'name' => 'Refugio Huanuco',
         'email'=> 'RefugioHuanuco@gmail.com',
         'password'=> hash::make('contraseña123'),
+        'telefono' => '952661529',
         'rol'=> 'Refugio',
         ]);
 
@@ -29,6 +31,7 @@ class UserSeeder extends Seeder
         'name' =>'Marta Ramos',
         'email' => 'adminref@gmail.com',
         'password' => hash::make('contraseña123'),
+        'telefono' => '952661519',
         'rol' => 'Administrador'
         ]);
     }

@@ -11,7 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::create('mascotas', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('refugio_id')->constrained('refugios')->onDelete('cascade');
+            $table->string('nombre');
+            $table->string('especie');
+            $table->string('raza');
+            $table->string('edad_meses');
+            $table->string('sexo');
+            $table->text('caracter');
+            $table->text('requisitos_adopcion');
+            $table->enum('estado', ['Disponible', 'En_Proceso', 'Adoptada', 'Retirada'])
+                  ->default('Disponible');
+            $table->timestamps();
+        });
     }
 
     /**
@@ -19,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('mascotas');
     }
 };

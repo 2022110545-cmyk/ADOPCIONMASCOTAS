@@ -11,7 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::create('Visitas',function(blueprint $table){
+            $table->id();
+            $table->foreignId('solicitud_id')->constrained('solicitud_aprobaciones')->onDelete('cascade');
+            $table->datetime('fecha_hora');
+            $table->enum('tipo', ['Visita', 'Entrevista']);
+            $table->strin('Estado')->default('Programada');
+            $table->timestamps();
+            $table->text('resultado')->nullable();
+            $table->timestamps();
+        });
     }
 
     /**
@@ -19,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropifexists('visitas');
     }
 };

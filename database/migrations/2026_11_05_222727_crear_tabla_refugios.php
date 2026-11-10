@@ -19,6 +19,7 @@ return new class extends Migration
             $table->String('telefono');
             $table->text('descripcion')->nullable();
             $table->timestamps();
+    
         });
     }
 

@@ -17,7 +17,7 @@ return new class extends Migration
             ->after('email');
         });
     }
-
+    
     /**
      * Reverse the migrations.
      */
