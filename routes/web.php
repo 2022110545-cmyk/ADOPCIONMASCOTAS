@@ -22,12 +22,15 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['role:Adoptante'])->group(function () {
         Route::get('/catalogo', [AdoptanteController::class, 'catalogo'])->name('adoptante.catalogo');
         Route::post('/mascotas/{mascota}/solicitar', [AdoptanteController::class, 'solicitar'])->name('adoptante.solicitar');
+        Route::get('/mis-solicitudes', [AdoptanteController::class, 'misSolicitudes'])->name('adoptante.solicitudes');
     });
 
     Route::middleware(['role:Refugio'])->group(function () {
         Route::get('/refugio/mascotas', [RefugioController::class, 'mascotas'])->name('refugio.mascotas');
         Route::get('/refugio/registrar-mascota', [RefugioController::class, 'crearMascota'])->name('refugio.registrar');
         Route::post('/refugio/registrar-mascota', [RefugioController::class, 'guardarMascota'])->name('refugio.guardar');
+        Route::get('/refugio/solicitudes', [RefugioController::class, 'solicitudes'])->name('refugio.solicitudes');
+        Route::post('/refugio/solicitudes/{solicitud}/estado', [RefugioController::class, 'cambiarEstado'])->name('refugio.estado');
     });
 
     Route::middleware(['role:Administrador'])->group(function () {
