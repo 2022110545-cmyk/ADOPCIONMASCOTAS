@@ -53,6 +53,8 @@
 
                     <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
                         Raza: <span class="font-medium text-zinc-700 dark:text-zinc-200">{{ $m->raza }}</span>
+                        · Edad: <span class="font-medium text-zinc-700 dark:text-zinc-200">{{ $m->edad_meses }} meses</span>
+                        · Sexo: <span class="font-medium text-zinc-700 dark:text-zinc-200">{{ $m->sexo }}</span>
                     </p>
 
                     {{-- Formulario de solicitud --}}
