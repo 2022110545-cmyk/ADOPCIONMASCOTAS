@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('nombre');
             $table->string('especie');
             $table->string('raza');
-            $table->string('edad_meses');
+            $table->unsignedInteger('edad_meses');
             $table->string('sexo');
             $table->text('caracter');
             $table->text('requisitos_adopcion');

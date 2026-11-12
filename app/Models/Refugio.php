@@ -1,14 +1,17 @@
 <?php
+
 namespace App\Models;
 
-use Illuminate\Database\Enloquent\Factories\HasFactory;
-use Illuminate\Database\Enloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Refugio extends Model
 {
-    use hasfactory;
+    use HasFactory;
+    
+    protected $table = 'refugios';
 
-    protected $fillable=[
+    protected $fillable = [
         'user_id',
         'nombre',
         'direccion',
@@ -16,4 +19,3 @@ class Refugio extends Model
         'descripcion',
     ];
 }
-

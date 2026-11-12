@@ -2,22 +2,31 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Enloquent\Factories\HasFactory;
-
-
 
 class SolicitudAdopcion extends Model
 {
-    use Hasfactory;
-    protected $table='Solicitud_adopcion';
+    use HasFactory;
 
-    protected $fillable=[
+    protected $table = 'solicitud_adopciones';
+
+    protected $fillable = [
         'user_id',
         'mascota_id',
         'fecha',
         'motivo',
         'estado',
-        'observacion',
+        'observaciones',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function mascota()
+    {
+        return $this->belongsTo(Mascota::class);
+    }
 }

@@ -6,13 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Visita extends Model
 {
-    use hasfactory;
-
-    protected $fillable=[
-        'solicitud_id',
-        'Fecha_hora',
-        'Tipo',
-        'Estado',
-        'Resultado',
-    ];
+    protected $fillable = [
+        'solicitud_id', 
+        'fecha_hora', 
+        'tipo', 
+        'estado', 
+        'resultado'];
 }

@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Mascota extends Model
 {
-    use hasfactory;
+    use HasFactory;
 
-    protected $fillable=[
+    protected $fillable = [
         'refugio_id',
         'nombre',
-        'especio',
+        'especie',
         'raza',
         'edad_meses',
         'sexo',

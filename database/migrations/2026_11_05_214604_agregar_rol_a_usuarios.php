@@ -12,19 +12,20 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->enum('rol', ['Adoptante', 'Refugio','Administrador'])
-            ->default('Adoptante')
-            ->after('email');
+            $table->string('telefono')->nullable()->after('email');
+            $table->enum('rol', ['Adoptante', 'Refugio', 'Administrador'])
+                ->default('Adoptante')
+                ->after('telefono');
         });
     }
-    
+
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['telefono' , 'rol']);
+            $table->dropColumn(['telefono', 'rol']);
         });
     }
 };
