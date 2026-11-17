@@ -24,7 +24,7 @@ class UserSeeder extends Seeder
 
         User::create([
             'name' => 'Refugio Huanuco',
-            'email' => 'RefugioHuanuco@gmail.com',
+            'email' => 'refugiohuanuco@gmail.com',
             'password' => Hash::make('contraseña123'),
             'telefono' => '952661529',
             'rol' => 'Refugio',
