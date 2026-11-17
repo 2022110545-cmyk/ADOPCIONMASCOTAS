@@ -18,6 +18,7 @@
                         <th class="px-4 py-3">Mascota</th>
                         <th class="px-4 py-3">Motivo</th>
                         <th class="px-4 py-3">Estado</th>
+                        <th class="px-4 py-3">Visita / Entrevista</th>
                         <th class="px-4 py-3">Acciones</th>
                     </tr>
                 </thead>
@@ -31,19 +32,32 @@
                             <td class="px-4 py-3">
                                 <span class="rounded-full px-2.5 py-0.5 text-xs font-medium
                                     {{ $s->estado === 'Aprobada' ? 'bg-green-100 text-green-800' : ($s->estado === 'Rechazada' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800') }}">
-                                    {{ $s->estado }}
+                                    {{ str_replace('_', ' ', $s->estado) }}
                                 </span>
                             </td>
                             <td class="px-4 py-3">
-                                <form method="POST" action="{{ route('admin.estado', $s->id) }}" class="flex gap-2">
-                                    @csrf
-                                    <button name="estado" value="Aprobada" class="rounded-lg bg-green-600 px-3 py-1 text-xs font-semibold text-white hover:bg-green-700">Aprobar</button>
-                                    <button name="estado" value="Rechazada" class="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700">Rechazar</button>
-                                </form>
+                                @forelse($s->visitas as $v)
+                                    <p class="text-xs">{{ $v->tipo }}: {{ $v->fecha_hora }}</p>
+                                @empty
+                                    <span class="text-xs text-zinc-500">Sin programar</span>
+                                @endforelse
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <form method="POST" action="{{ route('admin.estado', $s->id) }}" class="flex gap-2">
+                                        @csrf
+                                        <button name="estado" value="Aprobada" class="rounded-lg bg-green-600 px-3 py-1 text-xs font-semibold text-white hover:bg-green-700">Aprobar</button>
+                                        <button name="estado" value="Rechazada" class="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700">Rechazar</button>
+                                    </form>
+                                    <a href="{{ route('admin.coordinar', ['solicitud' => $s->id]) }}"
+                                       class="rounded-lg bg-indigo-600 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-700">
+                                        Coordinar visita
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="px-4 py-8 text-center text-zinc-500">Aún no hay solicitudes.</td></tr>
+                        <tr><td colspan="7" class="px-4 py-8 text-center text-zinc-500">Aún no hay solicitudes.</td></tr>
                     @endforelse
                 </tbody>
             </table>
