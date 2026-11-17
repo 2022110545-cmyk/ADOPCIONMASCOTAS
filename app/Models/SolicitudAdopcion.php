@@ -29,4 +29,9 @@ class SolicitudAdopcion extends Model
     {
         return $this->belongsTo(Mascota::class);
     }
+
+    public function visitas()
+{
+    return $this->hasMany(Visita::class, 'solicitud_id');
+}
 }
