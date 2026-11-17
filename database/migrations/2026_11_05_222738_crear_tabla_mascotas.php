@@ -23,6 +23,7 @@ return new class extends Migration
             $table->text('requisitos_adopcion');
             $table->enum('estado', ['Disponible', 'En_Proceso', 'Adoptada', 'Retirada'])
                   ->default('Disponible');
+            $table->string('foto')->nullable();
             $table->timestamps();
         });
     }

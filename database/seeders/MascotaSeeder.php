@@ -11,7 +11,7 @@ class MascotaSeeder extends Seeder
 {
     public function run(): void
     {
-        $usuarioRefugio = User::where('email', 'RefugioHuanuco@gmail.com')->first();
+        $usuarioRefugio = User::where('email', 'refugiohuanuco@gmail.com')->first();
 
         $refugio = Refugio::create([
             'user_id'     => $usuarioRefugio->id,

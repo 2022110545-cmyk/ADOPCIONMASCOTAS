@@ -19,5 +19,11 @@ class Mascota extends Model
         'caracter',
         'requisitos_adopcion',
         'estado',
+        'foto',
     ];
+
+    public function solicitudes()
+    {
+        return $this->hasMany(SolicitudAdopcion::class);
+    }
 }
