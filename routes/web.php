@@ -6,7 +6,7 @@ use App\Http\Controllers\RefugioController;
 use App\Http\Controllers\AdminController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route(auth()->check() ? 'dashboard' : 'login');
 })->name('home');
 
 Route::middleware(['auth'])->group(function () {
@@ -29,8 +29,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/refugio/mascotas', [RefugioController::class, 'mascotas'])->name('refugio.mascotas');
         Route::get('/refugio/registrar-mascota', [RefugioController::class, 'crearMascota'])->name('refugio.registrar');
         Route::post('/refugio/registrar-mascota', [RefugioController::class, 'guardarMascota'])->name('refugio.guardar');
-        Route::get('/refugio/solicitudes', [RefugioController::class, 'solicitudes'])->name('refugio.solicitudes');
-        Route::post('/refugio/solicitudes/{solicitud}/estado', [RefugioController::class, 'cambiarEstado'])->name('refugio.estado');
     });
 
     Route::middleware(['role:Administrador'])->group(function () {
