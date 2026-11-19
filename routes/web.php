@@ -28,7 +28,9 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['role:Refugio'])->group(function () {
         Route::get('/refugio/mascotas', [RefugioController::class, 'mascotas'])->name('refugio.mascotas');
         Route::get('/refugio/registrar-mascota', [RefugioController::class, 'crearMascota'])->name('refugio.registrar');
-        Route::post('/refugio/registrar-mascota', [RefugioController::class, 'guardarMascota'])->name('refugio.guardar');
+        Route::post('/refugio/registrar-mascota', [RefugioController::class, 'guardarMascota'])->name('refugio.guardar'); 
+        Route::get('/refugio/mascotas/{mascota}/editar', [RefugioController::class, 'editarMascota'])->name('refugio.editar');
+        Route::put('/refugio/mascotas/{mascota}', [RefugioController::class, 'actualizarMascota'])->name('refugio.actualizar');
     });
 
     Route::middleware(['role:Administrador'])->group(function () {
