@@ -37,15 +37,26 @@
             <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Filtrar</button>
         </form>
 
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {{-- Grilla: el estilo inline asegura las columnas aunque Tailwind no compile esta vista --}}
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+             style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;">
             @forelse($mascotas as $m)
                 @php($mia = $mias[$m->id] ?? null)
 
-                <div class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-700 dark:bg-zinc-900">
+                <div class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-700 dark:bg-zinc-900"
+                     style="min-width:0;">
 
+                    {{-- Foto: proporción fija 4:3, se adapta al ancho de la tarjeta sin deformarse --}}
                     @if($m->foto)
                         <img src="{{ asset('storage/' . $m->foto) }}" alt="{{ $m->nombre }}"
-                             class="mb-3 h-40 w-full rounded-lg object-cover">
+                             loading="lazy"
+                             class="mb-3 w-full rounded-lg object-cover object-center"
+                             style="display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:center;border-radius:0.5rem;margin-bottom:0.75rem;">
+                    @else
+                        <div class="mb-3 flex w-full items-center justify-center rounded-lg bg-zinc-100 text-sm text-zinc-400 dark:bg-zinc-800"
+                             style="width:100%;aspect-ratio:4/3;border-radius:0.5rem;margin-bottom:0.75rem;display:flex;align-items:center;justify-content:center;">
+                            Sin foto
+                        </div>
                     @endif
 
                     <div class="flex items-start justify-between">
@@ -92,7 +103,7 @@
                     @endif
                 </div>
             @empty
-                <p class="col-span-full text-center text-sm text-zinc-500">No hay mascotas.</p>
+                <p class="col-span-full text-center text-sm text-zinc-500" style="grid-column:1/-1;">No hay mascotas.</p>
             @endforelse
         </div>
     </div>
