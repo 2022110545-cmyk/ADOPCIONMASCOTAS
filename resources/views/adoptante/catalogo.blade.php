@@ -1,20 +1,9 @@
 <x-layouts::app :title="__('Catálogo')">
     <div class="mx-auto w-full max-w-6xl space-y-6 p-4">
 
-        <div class="flex items-center justify-between">
-            <div>
-                <h1 class="text-2xl font-bold text-zinc-900 dark:text-white">Catálogo de mascotas</h1>
-                <p class="text-sm text-zinc-500">{{ count($mascotas) }} mascotas</p>
-            </div>
-            <div class="flex items-center gap-3">
-                <a href="{{ route('adoptante.solicitudes') }}" class="text-sm font-semibold text-indigo-600">Mis solicitudes</a>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="rounded-lg bg-zinc-800 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700">
-                        Salir
-                    </button>
-                </form>
-            </div>
+        <div>
+            <h1 class="text-2xl font-bold text-zinc-900 dark:text-white">Catálogo de mascotas</h1>
+            <p class="text-sm text-zinc-500">{{ count($mascotas) }} mascotas</p>
         </div>
 
         @if (session('ok'))
@@ -37,7 +26,6 @@
             <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Filtrar</button>
         </form>
 
-        {{-- Grilla: el estilo inline asegura las columnas aunque Tailwind no compile esta vista --}}
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
              style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;">
             @forelse($mascotas as $m)
@@ -46,7 +34,6 @@
                 <div class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-700 dark:bg-zinc-900"
                      style="min-width:0;">
 
-                    {{-- Foto: proporción fija 4:3, se adapta al ancho de la tarjeta sin deformarse --}}
                     @if($m->foto)
                         <img src="{{ asset('storage/' . $m->foto) }}" alt="{{ $m->nombre }}"
                              loading="lazy"
