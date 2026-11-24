@@ -43,17 +43,11 @@
                                 @endforelse
                             </td>
                             <td class="px-4 py-3">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <form method="POST" action="{{ route('admin.estado', $s->id) }}" class="flex gap-2">
-                                        @csrf
-                                        <button name="estado" value="Aprobada" class="rounded-lg bg-green-600 px-3 py-1 text-xs font-semibold text-white hover:bg-green-700">Aprobar</button>
-                                        <button name="estado" value="Rechazada" class="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700">Rechazar</button>
-                                    </form>
-                                    <a href="{{ route('admin.coordinar', ['solicitud' => $s->id]) }}"
-                                       class="rounded-lg bg-indigo-600 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-700">
-                                        Coordinar visita
-                                    </a>
-                                </div>
+                                <form method="POST" action="{{ route('admin.estado', $s->id) }}" class="flex gap-2">
+                                    @csrf
+                                    <button name="estado" value="Aprobada" class="rounded-lg bg-green-600 px-3 py-1 text-xs font-semibold text-white hover:bg-green-700">Aprobar</button>
+                                    <button name="estado" value="Rechazada" class="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700">Rechazar</button>
+                                </form>
                             </td>
                         </tr>
                     @empty
