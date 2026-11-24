@@ -4,17 +4,62 @@
         @include('partials.head')
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
+
+        @php
+            $rol = strtolower(trim((string) auth()->user()->rol));
+            $esAdoptante = $rol === 'adoptante';
+            $esRefugio   = $rol === 'refugio';
+            $esAdmin     = $rol === 'administrador';
+            $inicio = $esAdoptante
+                ? url('/catalogo')
+                : ($esAdmin ? route('admin.solicitudes') : url('/refugio/mascotas'));
+        @endphp
+
         <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
             <flux:sidebar.header>
-                <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
+                <x-app-logo :sidebar="true" href="{{ $inicio }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
-                    </flux:sidebar.item>
+                <flux:sidebar.group heading="Plataforma" class="grid">
+                    @if ($esAdoptante)
+                        {{-- Adoptante: catálogo y seguimiento de sus solicitudes --}}
+                        <flux:sidebar.item icon="squares-2x2"
+                            :href="route('adoptante.catalogo')"
+                            :current="request()->routeIs('adoptante.catalogo')" wire:navigate>
+                            Catálogo
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="clipboard-document-list"
+                            :href="route('adoptante.solicitudes')"
+                            :current="request()->routeIs('adoptante.solicitudes')" wire:navigate>
+                            Mis solicitudes
+                        </flux:sidebar.item>
+                    @elseif ($esRefugio)
+                        {{-- Refugio: listado de sus mascotas y registro --}}
+                        <flux:sidebar.item icon="home"
+                            :href="url('/refugio/mascotas')"
+                            :current="request()->is('refugio/mascotas')" wire:navigate>
+                            Mis mascotas
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="plus-circle"
+                            :href="route('refugio.registrar')"
+                            :current="request()->routeIs('refugio.registrar')" wire:navigate>
+                            Registrar mascota
+                        </flux:sidebar.item>
+                    @elseif ($esAdmin)
+                        {{-- Administrador: solicitudes y coordinar visita --}}
+                        <flux:sidebar.item icon="clipboard-document-list"
+                            :href="route('admin.solicitudes')"
+                            :current="request()->routeIs('admin.solicitudes')" wire:navigate>
+                            Solicitudes
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="calendar-days"
+                            :href="route('admin.coordinar')"
+                            :current="request()->routeIs('admin.coordinar')" wire:navigate>
+                            Coordinar visita
+                        </flux:sidebar.item>
+                    @endif
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
