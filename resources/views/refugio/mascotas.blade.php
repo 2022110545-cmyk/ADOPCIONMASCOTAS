@@ -1,20 +1,7 @@
 <x-layouts::app :title="__('Mis mascotas')">
     <div class="mx-auto w-full max-w-6xl space-y-6 p-4">
-        <div class="flex items-center justify-between">
-            <h1 class="text-2xl font-bold text-zinc-900 dark:text-white">Mis mascotas</h1>
-            <div class="flex items-center gap-3">
-                <a href="{{ route('refugio.registrar') }}"
-                   class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
-                    Registrar mascota
-                </a>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="rounded-lg bg-zinc-800 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-700">
-                        Salir
-                    </button>
-                </form>
-            </div>
-        </div>
+
+        <h1 class="text-2xl font-bold text-zinc-900 dark:text-white">Mis mascotas</h1>
 
         @if (session('ok'))
             <div class="rounded-lg bg-green-100 p-3 text-sm text-green-800">{{ session('ok') }}</div>
