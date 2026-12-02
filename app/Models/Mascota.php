@@ -22,6 +22,13 @@ class Mascota extends Model
         'foto',
     ];
 
+    /** Refugio al que pertenece la mascota. */
+    public function refugio()
+    {
+        return $this->belongsTo(Refugio::class);
+    }
+
+    /** Solicitudes de adopción que recibió la mascota. */
     public function solicitudes()
     {
         return $this->hasMany(SolicitudAdopcion::class);
