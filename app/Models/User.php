@@ -50,9 +50,16 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         ];
     }
 
+    /** Refugio asociado al usuario (solo rol Refugio). */
     public function refugio()
     {
         return $this->hasOne(Refugio::class);
+    }
+
+    /** Solicitudes de adopción enviadas por el usuario (adoptante). */
+    public function solicitudes()
+    {
+        return $this->hasMany(SolicitudAdopcion::class);
     }
 
     public function initials(): string
