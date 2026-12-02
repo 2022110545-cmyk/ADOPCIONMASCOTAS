@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Storage;
 
 class RefugioController extends Controller
 {
+    /** Devuelve el refugio del usuario logueado o responde 403 si no tiene uno. */
     private function refugioActual()
     {
         $refugio = auth()->user()->refugio;
@@ -17,6 +18,37 @@ class RefugioController extends Controller
         return $refugio;
     }
 
+    /** Responde 403 si la mascota no pertenece al refugio logueado. */
+    private function mascotaDelRefugio(Mascota $mascota): void
+    {
+        abort_if(
+            $mascota->refugio_id !== $this->refugioActual()->id,
+            403,
+            'Esta mascota no pertenece a tu refugio.'
+        );
+    }
+
+    /** Reglas de validación compartidas por registrar y editar. */
+    private function reglas(bool $fotoObligatoria): array
+    {
+        return [
+            'nombre'              => ['required', 'string', 'max:100'],
+            'especie'             => ['required', 'in:Perro,Gato'],
+            'raza'                => ['required', 'string', 'max:100'],
+            'edad_meses'          => ['required', 'integer', 'min:0', 'max:300'],
+            'sexo'                => ['required', 'in:Macho,Hembra'],
+            'caracter'            => ['required', 'string', 'max:255'],
+            'requisitos_adopcion' => ['required', 'string', 'max:500'],
+            'foto'                => [
+                $fotoObligatoria ? 'required' : 'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048',
+            ],
+        ];
+    }
+
+    /** Lista las mascotas del refugio logueado. */
     public function mascotas()
     {
         $mascotas = Mascota::with('solicitudes')
@@ -26,23 +58,16 @@ class RefugioController extends Controller
         return view('refugio.mascotas', compact('mascotas'));
     }
 
+    /** Muestra el formulario para registrar una mascota. */
     public function crearMascota()
     {
         return view('refugio.registrar');
     }
 
+    /** Valida y guarda una mascota nueva con su foto. */
     public function guardarMascota(Request $request)
     {
-        $datos = $request->validate([
-            'nombre'              => 'required|string|max:100',
-            'especie'             => 'required|in:Perro,Gato',
-            'raza'                => 'required|string|max:100',
-            'edad_meses'          => 'required|integer|min:0|max:300',
-            'sexo'                => 'required|in:Macho,Hembra',
-            'caracter'            => 'required|string|max:255',
-            'requisitos_adopcion' => 'required|string|max:500',
-            'foto'                => 'required|image|max:2048',
-        ]);
+        $datos = $request->validate($this->reglas(true));
 
         $datos['refugio_id'] = $this->refugioActual()->id;
         $datos['estado']     = 'Disponible';
@@ -55,29 +80,20 @@ class RefugioController extends Controller
             ->with('ok', 'Mascota "' . $datos['nombre'] . '" registrada correctamente.');
     }
 
-     public function editarMascota(\App\Models\Mascota $mascota)
+    /** Muestra el formulario de edición (solo si la mascota es del refugio). */
+    public function editarMascota(Mascota $mascota)
     {
-        $refugio = auth()->user()->refugio;
-        abort_if(!$refugio || $mascota->refugio_id !== $refugio->id, 403, 'Esta mascota no pertenece a tu refugio.');
+        $this->mascotaDelRefugio($mascota);
 
         return view('refugio.editar', compact('mascota'));
     }
 
-    public function actualizarMascota(Request $request, \App\Models\Mascota $mascota)
+    /** Valida y actualiza la mascota; reemplaza la foto solo si se sube una nueva. */
+    public function actualizarMascota(Request $request, Mascota $mascota)
     {
-        $refugio = auth()->user()->refugio;
-        abort_if(!$refugio || $mascota->refugio_id !== $refugio->id, 403, 'Esta mascota no pertenece a tu refugio.');
+        $this->mascotaDelRefugio($mascota);
 
-        $datos = $request->validate([
-            'nombre'              => ['required', 'string', 'max:100'],
-            'especie'             => ['required', 'string', 'max:50'],
-            'raza'                => ['required', 'string', 'max:100'],
-            'edad_meses'          => ['required', 'integer', 'min:0', 'max:300'],
-            'sexo'                => ['required', 'string', 'max:20'],
-            'caracter'            => ['nullable', 'string', 'max:255'],
-            'requisitos_adopcion' => ['nullable', 'string', 'max:500'],
-            'foto'                => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-        ]);
+        $datos = $request->validate($this->reglas(false));
 
         if ($request->hasFile('foto')) {
             if ($mascota->foto) {
