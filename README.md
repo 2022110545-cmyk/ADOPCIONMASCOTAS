@@ -1,33 +1,59 @@
 # Sistema de Adopción de Mascotas
 
-Aplicación web en Laravel para que refugios registren animales en adopción, los adoptantes envíen solicitudes y los administradores gestionen las solicitudes y coordinen visitas o entrevistas.
+Aplicación web desarrollada en Laravel para gestionar el proceso de adopción de mascotas. Permite que los refugios registren animales en adopción, los adoptantes envíen solicitudes y los administradores gestionen las solicitudes y coordinen visitas o entrevistas.
 
-## Roles
+## Roles del sistema
 
-| Rol | Qué hace |
+| Rol | Funcionalidades |
 |---|---|
-| Refugio | Registra mascotas con foto, carácter y requisitos de adopción. |
-| Adoptante | Explora el catálogo, filtra por especie, raza o edad, envía solicitudes y ve el seguimiento. |
-| Administrador | Gestiona solicitudes (aprobar o rechazar) y coordina visitas o entrevistas. |
+| Refugio | Registra y administra mascotas, incluyendo fotografías, carácter y requisitos de adopción. |
+| Adoptante | Explora el catálogo, filtra mascotas por especie, raza o edad, envía solicitudes y consulta su seguimiento. |
+| Administrador | Gestiona solicitudes de adopción, aprueba o rechaza solicitudes y coordina visitas o entrevistas. |
 
 ## Instalación (Windows)
 
-    composer install
-    copy .env.example .env
-    php artisan key:generate
-    type nul > database\database.sqlite
-    php artisan migrate:fresh --seed
-    php artisan storage:link
-    php artisan serve
+1. Instalar las dependencias:
 
-Abrir http://127.0.0.1:8000
+   composer install
+
+2. Crear el archivo de configuración:
+
+   copy .env.example .env
+
+3. Generar la clave de la aplicación:
+
+   php artisan key:generate
+
+4. Crear la base de datos SQLite:
+
+   type nul > database\database.sqlite
+
+5. Ejecutar las migraciones y los datos de prueba:
+
+   php artisan migrate:fresh --seed
+
+6. Crear el enlace de almacenamiento:
+
+   php artisan storage:link
+
+7. Iniciar el servidor:
+
+   php artisan serve
+
+Abrir en el navegador: http://127.0.0.1:8000
 
 ## Usuarios de prueba
 
-Contraseña de todos: `contraseña123`
+Todos los usuarios utilizan la misma contraseña:
 
-| Rol | Correo |
-|---|---|
-| Adoptante | adoptante1@gmail.com |
-| Refugio | refugiohuanuco@gmail.com |
-| Administrador | adminref@gmail.com |
+**Contraseña:** `contraseña123`
+
+| Rol | Correo electrónico | Contraseña |
+|---|---|---|
+| Adoptante | adoptante1@gmail.com | contraseña123 |
+| Refugio | refugiohuanuco@gmail.com | contraseña123 |
+| Administrador | adminref@gmail.com | contraseña123 |
+
+## Video de presentación
+
+[Ver video de presentación del proyecto en Google Drive](https://drive.google.com/drive/folders/1eEEOr9BytGikIs2wdniCY6yCqpmY8S8K?usp=sharing)
